@@ -1,0 +1,21 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build -j
+      - name: Test
+        run: cd build && ctest --output-on-failure
+      - name: Build and validate a theme bundle
+        run: |
+          ./build/p45theme build dist/P45Theme --variant dark
+          ./build/p45theme validate dist/P45Theme
+          ./build/p45theme build dist/P45ThemeLight --variant light
+          ./build/p45theme validate dist/P45ThemeLight
