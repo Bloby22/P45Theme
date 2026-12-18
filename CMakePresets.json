@@ -1,0 +1,56 @@
+{
+  "buildPresets": [
+    {
+      "configurePreset": "default",
+      "name": "default"
+    },
+    {
+      "configurePreset": "debug",
+      "name": "debug"
+    }
+  ],
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      },
+      "description": "Release build with the default generator",
+      "displayName": "Default",
+      "name": "default"
+    },
+    {
+      "binaryDir": "${sourceDir}/build-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      },
+      "description": "Debug build for local development",
+      "displayName": "Debug",
+      "name": "debug"
+    }
+  ],
+  "testPresets": [
+    {
+      "configurePreset": "default",
+      "name": "default",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "configurePreset": "debug",
+      "name": "debug",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ],
+  "version": 3
+}
