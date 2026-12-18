@@ -1,0 +1,12 @@
+*.cpp linguist-language=C++ linguist-detectable=true
+*.hpp linguist-language=C++ linguist-detectable=true
+*.h linguist-language=C++ linguist-detectable=true
+*.odin linguist-language=Odin linguist-detectable=true
+*.v linguist-language=V linguist-detectable=true
+CMakeLists.txt linguist-language=CMake linguist-detectable=true
+Makefile linguist-language=Makefile linguist-detectable=true
+*.md linguist-documentation=true
+docs/*.md linguist-documentation=true
+*.bmp binary
+*.png binary
+* text=auto eol=lf
