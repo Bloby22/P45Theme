@@ -1,0 +1,5 @@
+{
+  "variant": "dark",
+  "screen": { "width": 1920, "height": 1080 },
+  "icons": ["games", "media", "store", "library", "trophies", "settings", "profile", "network"]
+}
