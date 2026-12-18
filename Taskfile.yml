@@ -1,0 +1,33 @@
+version: '3'
+
+tasks:
+  default:
+    desc: List available tasks
+    cmds:
+      - task --list
+
+  build:
+    desc: Configure and build in Release mode
+    cmds:
+      - cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - cmake --build build -j
+
+  test:
+    desc: Build and run the test suite
+    deps: [build]
+    cmds:
+      - cd build && ctest --output-on-failure
+
+  preview:
+    desc: Build and validate the dark and light theme bundles
+    deps: [build]
+    cmds:
+      - ./build/p45theme build dist/P45Theme --variant dark --force
+      - ./build/p45theme validate dist/P45Theme
+      - ./build/p45theme build dist/P45ThemeLight --variant light --force
+      - ./build/p45theme validate dist/P45ThemeLight
+
+  clean:
+    desc: Remove build and dist output
+    cmds:
+      - rm -rf build build-debug dist
